@@ -1,0 +1,66 @@
+{% extends 'shop/admin_base.html' %}
+{% block content %}
+<div class="max-w-6xl mx-auto bg-gray-800/60 p-6 rounded-2xl border border-cyan-500/30 backdrop-blur-md shadow-lg">
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-3xl font-bold text-cyan-400">📦 Orders Management</h2>
+
+    <form method="POST" onsubmit="return confirm('⚠️ Delete ALL orders? This cannot be undone!');">
+      {% csrf_token %}
+      <button type="submit" name="delete_all"
+        class="bg-red-700 hover:bg-red-600 px-4 py-2 rounded-lg text-white font-semibold transition transform hover:scale-105">
+        🗑 Delete All
+      </button>
+    </form>
+  </div>
+
+  <table class="w-full border-collapse text-left">
+    <thead>
+      <tr class="border-b border-gray-700 text-cyan-300">
+        <th class="py-2">Order ID</th>
+        <th class="py-2">Customer</th>
+        <th class="py-2">Total Price</th>
+        <th class="py-2">Status</th>
+        <th class="py-2">Date</th>
+        <th class="py-2 text-center">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in orders %}
+      <tr class="border-b border-gray-700 hover:bg-gray-700/40 transition">
+        <td class="py-2">{{ order.id }}</td>
+        <td class="py-2">{{ order.user.username }}</td>
+        <td class="py-2">{{ order.total_price }} PHP</td>
+        <td class="py-2">
+          <form method="POST" class="inline-block">
+            {% csrf_token %}
+            <input type="hidden" name="order_id" value="{{ order.id }}">
+            <select name="status" onchange="this.form.submit()" name="update_status"
+              class="bg-gray-900 border border-cyan-500/40 rounded px-2 py-1 text-sm text-white">
+              {% for choice, label in status_choices %}
+                <option value="{{ choice }}" {% if order.status == choice %}selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+            <input type="hidden" name="update_status" value="1">
+          </form>
+        </td>
+        <td class="py-2">{{ order.created_at|date:"M d, Y" }}</td>
+        <td class="py-2 text-center">
+          <form method="POST" onsubmit="return confirm('Delete this order?');" class="inline-block">
+            {% csrf_token %}
+            <input type="hidden" name="order_id" value="{{ order.id }}">
+            <button type="submit" name="delete_order"
+              class="bg-red-600 hover:bg-red-500 px-3 py-1 rounded-md text-white text-sm transition">
+              🗑 Delete
+            </button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="6" class="text-center text-gray-400 py-4">No orders available.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

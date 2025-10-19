@@ -1,0 +1,78 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<style>
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  .product-img {
+    animation: float 4s ease-in-out infinite;
+    transition: transform 0.3s ease;
+  }
+
+  .product-img:hover {
+    transform: scale(1.05);
+  }
+
+  .glass-card {
+    background: linear-gradient(145deg, rgba(17,24,39,0.95), rgba(3,7,18,0.95));
+    border: 1px solid rgba(56,189,248,0.3);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+  }
+
+  .glass-card:hover {
+    border-color: rgba(56,189,248,0.8);
+    box-shadow: 0 0 20px rgba(56,189,248,0.3);
+  }
+</style>
+
+<div class="min-h-screen bg-gray-950 text-gray-100 py-12 px-4">
+  <div class="max-w-5xl mx-auto glass-card rounded-2xl p-6 sm:p-10 flex flex-col sm:flex-row gap-10">
+    
+    <!-- Product Image -->
+    <div class="flex-1 flex justify-center items-center">
+      <img src="{{ product.image.url }}" alt="{{ product.name }}" 
+           class="product-img w-full max-w-xs sm:max-w-sm rounded-lg object-contain shadow-lg">
+    </div>
+
+    <!-- Product Info -->
+    <div class="flex-1">
+      <h1 class="text-3xl font-bold text-cyan-400 mb-2">{{ product.name }}</h1>
+      <p class="text-gray-400 text-sm italic mb-3">{{ product.category.name }}</p>
+      <p class="text-gray-300 mb-6 leading-relaxed">{{ product.description }}</p>
+
+      <div class="mb-4">
+        <span class="block text-2xl font-bold text-yellow-400">{{ product.price }} PHP</span>
+        <span class="text-sm {% if product.stock > 0 %}text-green-400{% else %}text-red-500{% endif %}">
+          {% if product.stock > 0 %}
+            In Stock ({{ product.stock }})
+          {% else %}
+            Out of Stock
+          {% endif %}
+        </span>
+      </div>
+
+      <div class="flex flex-wrap gap-4 mt-6">
+        {% if product.stock > 0 %}
+          <a href="{% url 'add_to_cart' product.id %}" 
+             class="bg-cyan-600 hover:bg-cyan-500 text-white px-5 py-2 rounded-lg text-sm shadow-md hover:shadow-cyan-400/40 transition">
+            🛒 Add to Cart
+          </a>
+        {% else %}
+          <button disabled
+            class="bg-gray-700 text-gray-400 px-5 py-2 rounded-lg text-sm shadow-md opacity-70 cursor-not-allowed">
+            🚫 Out of Stock
+          </button>
+        {% endif %}
+
+        <a href="{% url 'home' %}" 
+           class="bg-gray-700 hover:bg-gray-600 text-white px-5 py-2 rounded-lg text-sm transition">
+          ← Back to Home
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

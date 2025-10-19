@@ -1,0 +1,131 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Computer Parts Shop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Neon Glow Animations */
+    @keyframes glow {
+      0%, 100% { text-shadow: 0 0 10px #06b6d4, 0 0 20px #06b6d4; }
+      50% { text-shadow: 0 0 5px #06b6d4, 0 0 15px #06b6d4; }
+    }
+
+    .neon-text {
+      color: #67e8f9;
+      animation: glow 2s infinite ease-in-out;
+    }
+
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0%;
+      height: 2px;
+      background: #06b6d4;
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Background animation */
+    .bg-animated {
+      background: radial-gradient(circle at 20% 20%, #0f172a, #000000 70%);
+      background-size: 400% 400%;
+      animation: move-bg 10s ease-in-out infinite;
+    }
+
+    @keyframes move-bg {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+  </style>
+</head>
+
+<body class="bg-animated text-gray-100 font-sans">
+
+  <!-- Navbar -->
+  <nav class="bg-gray-950/70 backdrop-blur-lg border-b border-cyan-400/20 px-6 py-4 sticky top-0 z-50 shadow-lg">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <!-- Logo -->
+      <h1 class="text-xl sm:text-2xl font-extrabold neon-text tracking-wide">
+        <a href="{% url 'home' %}" class="hover:text-cyan-300 transition">
+          💻 G-9 Computer Parts Mini E-commerce
+        </a>
+      </h1>
+
+      <!-- Hamburger Icon -->
+      <button id="menu-btn" class="sm:hidden text-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400 rounded-lg p-2">
+        ☰
+      </button>
+
+      <!-- Desktop Nav -->
+      <div id="menu" class="hidden sm:flex space-x-6 items-center text-sm font-semibold">
+        <a href="{% url 'home' %}" class="nav-link hover:text-cyan-300">Home</a>
+        <a href="{% url 'view_cart' %}" class="nav-link hover:text-cyan-300">Cart</a>
+
+        {% if user.is_authenticated %}
+          <span class="text-gray-300">Hi, <span class="text-cyan-400 font-bold">{{ user.username }}</span>!</span>
+          <a href="{% url 'user_logout' %}" class="hover:text-red-400 transition">Logout</a>
+        {% else %}
+          <a href="{% url 'user_login' %}" class="nav-link hover:text-cyan-300">Login</a>
+          <a href="{% url 'user_register' %}" class="nav-link hover:text-cyan-300">Register</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="sm:hidden hidden mt-4 space-y-3 text-center border-t border-cyan-400/20 pt-3">
+      <a href="{% url 'home' %}" class="block hover:text-cyan-300">Home</a>
+      <a href="{% url 'view_cart' %}" class="block hover:text-cyan-300">Cart</a>
+      {% if user.is_authenticated %}
+        <span class="block text-gray-300">Hi, <span class="text-cyan-400 font-bold">{{ user.username }}</span>!</span>
+        <a href="{% url 'user_logout' %}" class="block hover:text-red-400">Logout</a>
+      {% else %}
+        <a href="{% url 'user_login' %}" class="block hover:text-cyan-300">Login</a>
+        <a href="{% url 'user_register' %}" class="block hover:text-cyan-300">Register</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <main class="min-h-screen py-10 px-4 sm:px-8">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-950/90 backdrop-blur-lg border-t border-cyan-400/20 text-center py-6 mt-10 shadow-inner">
+    <div class="max-w-6xl mx-auto text-gray-400 text-sm">
+      <p class="tracking-wide">
+        &copy; 2025 Powered by
+        <span class="text-cyan-400 font-semibold">Lumusad, Hubasana & Aribal</span>.
+        All Rights Reserved.
+      </p>
+      <div class="flex justify-center space-x-6 mt-3 text-cyan-400">
+        <a href="https://www.facebook.com/aribal.mayol.christian" target="_blank" class="hover:text-cyan-300 transition">Facebook</a>
+        <a href="#" target="_blank" class="hover:text-cyan-300 transition">Instagram</a>
+        <a href="#" target="_blank" class="hover:text-cyan-300 transition">Twitter</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Toggle mobile menu
+    document.getElementById("menu-btn").addEventListener("click", () => {
+      const menu = document.getElementById("mobile-menu");
+      menu.classList.toggle("hidden");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel | Computer Parts Shop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: radial-gradient(circle at 10% 20%, #020617, #0f172a, #000);
+      background-size: 200% 200%;
+      animation: bgMove 10s ease infinite alternate;
+      color: #e2e8f0;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    .nav-link {
+      color: #cbd5e1;
+      transition: all 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: #22d3ee;
+      text-shadow: 0 0 8px #22d3ee;
+    }
+
+    .neon-text {
+      color: #22d3ee;
+      text-shadow: 0 0 10px #22d3ee, 0 0 20px #0891b2;
+    }
+
+    .floating-light {
+      position: fixed;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,255,255,0.2), transparent 70%);
+      filter: blur(40px);
+      animation: floatLight 10s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    @keyframes floatLight {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(50px, -50px); }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- Floating Lights -->
+  <div class="floating-light" style="top: 10%; left: 10%;"></div>
+  <div class="floating-light" style="bottom: 20%; right: 15%; animation-delay: 5s;"></div>
+
+  <!-- Navbar -->
+  <nav class="relative z-10 bg-gray-900/70 backdrop-blur-md border-b border-cyan-500/20 p-4 flex flex-wrap justify-between items-center shadow-lg">
+    <h1 class="text-2xl font-extrabold neon-text tracking-wide">⚙️ Admin Panel</h1>
+    <ul class="flex flex-wrap gap-5 text-sm">
+      <li><a href="{% url 'admin_dashboard' %}" class="nav-link">🏠 Dashboard</a></li>
+      <li><a href="{% url 'admin_products' %}" class="nav-link">🖥️ Products</a></li>
+      <li><a href="{% url 'admin_categories' %}" class="nav-link">🧩 Categories</a></li>
+      <li><a href="{% url 'admin_orders' %}" class="nav-link">📦 Orders</a></li>
+      <li><a href="{% url 'admin_logout' %}" class="text-red-400 hover:text-red-300">🚪 Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page Content -->
+  <main class="relative z-10 p-6">
+    {% block content %}
+    {% endblock %}
+  </main>
+
+</body>
+</html>

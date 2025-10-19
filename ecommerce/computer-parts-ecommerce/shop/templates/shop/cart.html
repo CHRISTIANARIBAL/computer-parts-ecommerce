@@ -1,0 +1,95 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<div class="max-w-5xl mx-auto bg-gray-900/60 text-gray-100 rounded-xl shadow-lg p-6">
+  <h1 class="text-2xl font-bold text-cyan-400 mb-6">🛒 Your Cart</h1>
+
+  {% if cart_items %}
+  <form action="{% url 'checkout' %}" method="POST" id="checkout-form">
+    {% csrf_token %}
+    <div class="overflow-x-auto">
+      <table class="w-full border-collapse text-sm text-center">
+        <thead class="bg-gray-800 text-cyan-300">
+          <tr>
+            <th class="py-3 px-4"><input type="checkbox" id="select-all" class="accent-cyan-500"></th>
+            <th class="py-3 px-4 text-left">Product</th>
+            <th class="py-3 px-4">Price</th>
+            <th class="py-3 px-4">Quantity</th>
+            <th class="py-3 px-4">Subtotal</th>
+            <th class="py-3 px-4">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in cart_items %}
+          <tr class="border-b border-gray-700 hover:bg-gray-800/50 transition">
+            <td class="py-3 px-4">
+              <input type="checkbox" name="selected_items" value="{{ item.product.id }}" class="accent-cyan-500 item-checkbox">
+            </td>
+
+            <td class="py-3 px-4 text-left">
+              <div class="flex items-center space-x-3">
+                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="w-10 h-10 rounded object-cover">
+                <span>{{ item.product.name }}</span>
+              </div>
+            </td>
+
+            <td class="py-3 px-4 text-gray-300">{{ item.product.price }} PHP</td>
+
+            <td class="py-3 px-4">
+              <div class="flex items-center justify-center space-x-2">
+                <form action="{% url 'update_cart' item.product.id %}" method="POST">
+                  {% csrf_token %}
+                  <input type="hidden" name="action" value="decrease">
+                  <button type="submit"
+                    class="bg-gray-700 hover:bg-gray-600 text-cyan-300 rounded-full w-7 h-7 font-bold flex items-center justify-center">−</button>
+                </form>
+
+                <span class="w-8 text-center font-semibold">{{ item.quantity }}</span>
+
+                <form action="{% url 'update_cart' item.product.id %}" method="POST">
+                  {% csrf_token %}
+                  <input type="hidden" name="action" value="increase">
+                  <button type="submit"
+                    class="bg-gray-700 hover:bg-gray-600 text-cyan-300 rounded-full w-7 h-7 font-bold flex items-center justify-center">+</button>
+                </form>
+              </div>
+            </td>
+
+            <td class="py-3 px-4 text-yellow-400 font-semibold">{{ item.subtotal }} PHP</td>
+
+            <td class="py-3 px-4">
+              <form action="{% url 'remove_from_cart' item.product.id %}" method="POST">
+                {% csrf_token %}
+                <button type="submit" class="text-red-400 hover:text-red-300 transition">🗑️ Remove</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-6 border-t border-gray-700 pt-4 flex flex-col sm:flex-row justify-between items-center">
+      <span class="text-lg font-semibold text-cyan-300 mb-4 sm:mb-0">
+        Total: <span class="text-yellow-400">{{ total_price }} PHP</span>
+      </span>
+      <button type="submit"
+        class="bg-cyan-600 hover:bg-cyan-500 text-white font-medium py-2 px-5 rounded-md shadow-md transition">
+        Proceed to Checkout
+      </button>
+    </div>
+  </form>
+
+  <script>
+    // ✅ Select / Deselect all checkboxes
+    const selectAll = document.getElementById('select-all');
+    const itemCheckboxes = document.querySelectorAll('.item-checkbox');
+    selectAll.addEventListener('change', () => {
+      itemCheckboxes.forEach(cb => cb.checked = selectAll.checked);
+    });
+  </script>
+
+  {% else %}
+  <p class="text-gray-400 text-center py-10">Your cart is empty 😅</p>
+  {% endif %}
+</div>
+{% endblock %}

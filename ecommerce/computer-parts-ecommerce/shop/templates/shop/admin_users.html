@@ -1,0 +1,31 @@
+{% extends 'shop/admin_base.html' %}
+{% block content %}
+<div class="max-w-6xl mx-auto bg-gray-800/60 p-6 rounded-2xl border border-cyan-500/30 backdrop-blur-md shadow-lg">
+  <h2 class="text-3xl font-bold text-cyan-400 mb-6">👤 User Management</h2>
+
+  <table class="w-full border-collapse text-left">
+    <thead>
+      <tr class="border-b border-gray-700 text-cyan-300">
+        <th class="py-2">Username</th>
+        <!-- <th class="py-2">Email</th> -->
+        <th class="py-2">Date Joined</th>
+        <!-- <th class="py-2">Actions</th> -->
+      </tr>
+    </thead>
+    <tbody>
+      {% for user in users %}
+      <tr class="border-b border-gray-700">
+        <td class="py-2">{{ user.username }}</td>
+        <!-- <td class="py-2">{{ user.email }}</td> -->
+        <td class="py-2">{{ user.date_joined|date:"M d, Y" }}</td>
+        <td class="py-2">
+          <!-- <a href="{% url 'delete_user' user.id %}" class="bg-red-600 hover:bg-red-500 px-3 py-1 rounded-md text-white text-sm">🗑️ Delete</a> -->
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4" class="text-center text-gray-400 py-4">No users available.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

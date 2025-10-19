@@ -1,0 +1,94 @@
+{% extends 'shop/admin_base.html' %}
+{% block content %}
+<div class="max-w-3xl mx-auto mt-12 bg-gray-900/70 backdrop-blur-lg border border-cyan-500/30 shadow-2xl rounded-2xl p-8 text-gray-100">
+  <h2 class="text-3xl font-bold text-cyan-400 mb-6">
+    {% if product %}✏️ Edit Product{% else %}➕ Add Product{% endif %}
+  </h2>
+
+  <form method="POST" enctype="multipart/form-data" class="space-y-5">
+    {% csrf_token %}
+
+    <!-- ✅ Error and success messages -->
+    {% if messages %}
+      {% for message in messages %}
+        <p class="text-center py-2 px-4 rounded-lg 
+           {% if message.tags == 'success' %}bg-green-600/30 text-green-300 border border-green-500/40{% else %}bg-red-600/30 text-red-300 border border-red-500/40{% endif %}">
+          {{ message }}
+        </p>
+      {% endfor %}
+    {% endif %}
+
+    {% if form.errors %}
+      <ul class="bg-red-600/20 border border-red-500/30 p-3 rounded-lg text-red-300 text-sm list-disc list-inside">
+        {% for field, errors in form.errors.items %}
+          <li><strong>{{ field|title }}</strong>: {{ errors|join:", " }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    <!-- ✅ End message section -->
+
+    <div>
+      <label class="block mb-2 text-cyan-300 font-medium">Product Name</label>
+      <input type="text" name="name" required placeholder="Enter product name"
+             value="{{ product.name|default:'' }}"
+             class="w-full px-4 py-2 bg-gray-800 border border-cyan-500/40 rounded-lg focus:ring-2 focus:ring-cyan-400 outline-none placeholder-gray-400">
+    </div>
+
+    <div>
+      <label class="block mb-2 text-cyan-300 font-medium">Description</label>
+      <textarea name="description" rows="3" placeholder="Write short description..."
+                class="w-full px-4 py-2 bg-gray-800 border border-cyan-500/40 rounded-lg focus:ring-2 focus:ring-cyan-400 outline-none placeholder-gray-400">{{ product.description|default:'' }}</textarea>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label class="block mb-2 text-cyan-300 font-medium">Price (₱)</label>
+        <input type="number" step="0.01" name="price" required
+               value="{{ product.price|default:'' }}"
+               class="w-full px-4 py-2 bg-gray-800 border border-cyan-500/40 rounded-lg focus:ring-2 focus:ring-cyan-400 outline-none placeholder-gray-400">
+      </div>
+      <div>
+        <label class="block mb-2 text-cyan-300 font-medium">Stock</label>
+        <input type="number" name="stock" required
+               value="{{ product.stock|default:'' }}"
+               class="w-full px-4 py-2 bg-gray-800 border border-cyan-500/40 rounded-lg focus:ring-2 focus:ring-cyan-400 outline-none placeholder-gray-400">
+      </div>
+    </div>
+
+    <div>
+      <label class="block mb-2 text-cyan-300 font-medium">Select Existing Category</label>
+      <select name="category" class="w-full px-4 py-2 bg-gray-800 border border-cyan-500/40 rounded-lg focus:ring-2 focus:ring-cyan-400 outline-none">
+        <option value="" disabled {% if not product %}selected{% endif %}>-- Choose Category --</option>
+        {% for category in categories %}
+          <option value="{{ category.id }}" {% if product and product.category.id == category.id %}selected{% endif %}>
+            {{ category.name }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div>
+      <label class="block mb-2 text-cyan-300 font-medium">Or Add New Category</label>
+      <input type="text" name="new_category" placeholder="Type new category name (optional)"
+             class="w-full px-4 py-2 bg-gray-800 border border-cyan-500/40 rounded-lg focus:ring-2 focus:ring-cyan-400 outline-none placeholder-gray-400">
+    </div>
+
+    <div>
+      <label class="block mb-2 text-cyan-300 font-medium">Product Image</label>
+      {% if product.image %}
+        <p class="text-sm text-gray-400 mb-2">Current: <span class="text-cyan-400">{{ product.image.name }}</span></p>
+        <img src="{{ product.image.url }}" alt="Product image" class="w-32 h-32 object-cover rounded-lg mb-3">
+      {% endif %}
+      <input type="file" name="image"
+             class="w-full bg-gray-800 border border-cyan-500/40 rounded-lg file:mr-3 file:py-2 file:px-4 file:rounded-md file:border-0 file:bg-cyan-500/30 file:text-cyan-100 hover:file:bg-cyan-400/40">
+    </div>
+
+    <div class="flex justify-between items-center pt-4">
+      <a href="{% url 'admin_products' %}" class="px-5 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-gray-100 transition">← Back</a>
+      <button type="submit" class="px-6 py-2 bg-cyan-600 hover:bg-cyan-500 rounded-lg text-white font-semibold transition transform hover:scale-105">
+        {% if product %}💾 Update Product{% else %}💾 Save Product{% endif %}
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}

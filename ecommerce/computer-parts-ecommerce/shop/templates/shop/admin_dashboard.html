@@ -1,0 +1,105 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard | Computer Parts Shop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Animated gradient background */
+    body {
+      background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #000000);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
+      font-family: 'Poppins', sans-serif;
+    }
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Card hover */
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.25);
+    }
+
+    /* Neon glow */
+    .neon-text {
+      color: #00ffff;
+      text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 20px #00ffff;
+    }
+
+    /* Fade in animation */
+    .fade-in {
+      animation: fadeIn 1s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-white px-4 py-6 sm:px-8">
+
+  <!-- Header -->
+  <header class="flex flex-col sm:flex-row justify-between items-center mb-10 fade-in">
+    <h1 class="text-3xl sm:text-4xl font-extrabold neon-text tracking-wide text-center sm:text-left mb-4 sm:mb-0">
+      ⚙️ Admin Dashboard
+    </h1>
+    <a href="{% url 'admin_logout' %}"
+       class="bg-red-600 hover:bg-red-700 text-white px-4 sm:px-5 py-2 rounded-lg shadow-lg transition transform hover:scale-105">
+      Logout
+    </a>
+  </header>
+
+  <!-- Welcome Section -->
+  <section class="text-center mb-10 fade-in">
+    <p class="text-gray-300 text-lg">
+      Welcome back, <span class="text-cyan-400 font-semibold">Admin</span> 👋
+    </p>
+    <p class="text-gray-400 mt-2 text-sm sm:text-base">
+      Monitor, control, and manage your e-commerce system efficiently.
+    </p>
+  </section>
+
+  <!-- Dashboard Cards -->
+  <main class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 fade-in">
+    <!-- Products -->
+    <a href="{% url 'admin_products' %}" class="card bg-white/10 backdrop-blur-md p-6 rounded-xl border border-cyan-500/20 hover:border-cyan-400 transition-all">
+      <div class="flex justify-between items-center mb-3">
+        <h2 class="text-xl sm:text-2xl font-semibold text-cyan-300">Manage Products</h2>
+        <span class="text-cyan-400 text-2xl sm:text-3xl">🖥️</span>
+      </div>
+      <p class="text-gray-300 text-sm sm:text-base">Add, edit, and organize computer parts seamlessly.</p>
+    </a>
+
+    <!-- Orders -->
+    <a href="{% url 'admin_orders' %}" class="card bg-white/10 backdrop-blur-md p-6 rounded-xl border border-cyan-500/20 hover:border-cyan-400 transition-all">
+      <div class="flex justify-between items-center mb-3">
+        <h2 class="text-xl sm:text-2xl font-semibold text-cyan-300">View Orders</h2>
+        <span class="text-cyan-400 text-2xl sm:text-3xl">📦</span>
+      </div>
+      <p class="text-gray-300 text-sm sm:text-base">Track orders, manage deliveries, and monitor sales.</p>
+    </a>
+
+    <!-- Categories -->
+    <a href="{% url 'admin_categories' %}" class="card bg-white/10 backdrop-blur-md p-6 rounded-xl border border-cyan-500/20 hover:border-cyan-400 transition-all">
+      <div class="flex justify-between items-center mb-3">
+        <h2 class="text-xl sm:text-2xl font-semibold text-cyan-300">Manage Categories</h2>
+        <span class="text-cyan-400 text-2xl sm:text-3xl">🧩</span>
+      </div>
+      <p class="text-gray-300 text-sm sm:text-base">Organize products into categories for better UX.</p>
+    </a>
+
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center text-gray-400 text-xs sm:text-sm mt-12 fade-in">
+    💻 Computer Parts Admin Panel © 2025 | Designed for performance and precision.
+  </footer>
+</body>
+</html>
